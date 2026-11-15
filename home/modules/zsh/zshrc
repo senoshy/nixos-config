@@ -1,0 +1,22 @@
+if [[ ! -d /nix ]]; then
+    alias gs='git status'
+    alias ga='git add'
+    alias gc='git commit'
+    alias gp='git push'
+
+    eval "$(zoxide init zsh --cmd cd)"
+
+    bindkey "^[[1;5C" forward-word
+    bindkey "^[[1;5D" backward-word
+fi
+
+(( $+commands[eza] ))    && alias ls='eza --icons'
+
+alias e='nvim'
+
+abbr sshclone='git clone git@github.com'
+
+# History
+HISTSIZE=50000
+SAVEHIST=50000
+setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY INC_APPEND_HISTORY
