@@ -1,1 +1,3 @@
-inputs: {}
+inputs: {
+  theme = ./theme.nix;
+}
