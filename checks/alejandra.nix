@@ -4,5 +4,6 @@
   self,
 }:
 runCommand "alejandra-run-${self.rev or "00000000"}" {} ''
+  set -o pipefail
   ${alejandra}/bin/alejandra --check ${self} < /dev/null | tee $out
 ''
