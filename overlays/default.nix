@@ -3,6 +3,8 @@
   sources,
   ...
 }: final: prev: {
+  aosp-cursors = final.callPackage ../packages/aosp-cursors.nix {};
+
   hyprland = inputs.hyprland.packages.${prev.stdenv.hostPlatform.system}.hyprland;
   xdg-desktop-portal-hyprland = inputs.hyprland.packages.${prev.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
 

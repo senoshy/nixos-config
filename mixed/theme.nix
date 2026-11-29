@@ -1,8 +1,8 @@
 {pkgs, ...}: {
   config.lib.theme = {
     cursor = {
-      package = pkgs.apple-cursor;
-      name = "macOS";
+      package = pkgs.aosp-cursors;
+      name = "aosp-cursors";
       size = 24;
     };
   };
