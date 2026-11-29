@@ -4,10 +4,17 @@
   lib,
   ...
 }: let
-  cursorPackage = pkgs.macos-tahoe-cursors;
-  cursorThemeName = "MacOS-Tahoe-Cursors";
+  inherit (config.lib.theme) cursor;
 in {
+  audio.enable = true;
+  gaming.enable = true;
+  programs.zsh.enable = true;
+  browsers.chromium.enable = true;
+  fonts.preset.enable = true;
+
   environment.systemPackages = with pkgs; [
+    git
+    sops
     ntfs3g
     exfat
     eza
@@ -17,27 +24,45 @@ in {
     ripgrep
     zoxide
     zip
+    cursor.package
+    gnome-epub-thumbnailer
+    libva-utils
+    config.boot.kernelPackages.cpupower
+    android-tools
+    # Minecraft / Prism Launcher: stable JDK 21 path for /run/current-system/sw/bin/java
+    jdk21
+    # GPU/CPU measurement for game tuning
+    mangohud
+    lm_sensors
+    intel-gpu-tools
+    config.boot.kernelPackages.turbostat
   ];
 
-  sops.secrets.password_senoshy = {
-    key = "senoshy_password";
-    neededForUsers = true;
+  sops = {
+    defaultSopsFile = "${self}/secrets/secrets.yaml";
+    age = {
+      keyFile = "/var/lib/sops-nix/key.txt";
+      sshKeyPaths = [];
+    };
+
+    secrets = {
+      password_senoshy = {
+        key = "senoshy_password";
+        neededForUsers = true;
+      };
+
+      ssh_private_key = {
+        owner = config.users.users.senoshy.name;
+      };
+
+      senoshy_gpg = {
+        owner = config.users.users.senoshy.name;
+        mode = "0600";
+      };
+    };
   };
 
-  sops.secrets.ssh_private_key = {
-    owner = config.users.users.senoshy.name;
-  };
-
-  sops.secrets.senoshy_gpg = {
-    owner = config.users.users.senoshy.name;
-    mode = "0600";
-  };
-
-  sops.age.sshKeyPaths = ["/etc/ssh/ssh_host_ed25519_key"];
-
-  sops.defaultSopsFile = "${self}/secrets/secrets.yaml";
-
-  services.openssh.enable = true;
+  users.mutableUsers = false;
 
   users.users.senoshy = {
     hashedPasswordFile = config.sops.secrets.password_senoshy.path;
@@ -68,14 +93,39 @@ in {
 
   xdg.portal.enable = true;
 
-  services.dbus.packages = [pkgs.dconf];
-
-  services = {
-    bluetooth.enable = true;
-    gvfs.enable = true;
-    udisks2.enable = true;
+  services.dbus = {
+    packages = [pkgs.dconf];
+    implementation = lib.mkDefault "broker";
   };
-  environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
+
+  programs.dconf.enable = true;
+  programs.xfconf.enable = true;
+  programs.nix-ld.enable = true;
+
+  hardware.bluetooth.enable = true;
+  hardware.logitech.wireless.enable = true;
+  services.blueman.enable = true;
+  services.ratbagd.enable = true;
+  services.flatpak.enable = true;
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
+  services.power-profiles-daemon.enable = true;
+  services.thermald.enable = true;
+  services.upower.enable = true;
+  services.fstrim = {
+    enable = true;
+    interval = "weekly";
+  };
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+  };
+  services.fwupd.enable = true;
+  services.earlyoom.enable = true;
+  services.smartd.enable = true;
+  services.journald.settings.Journal.SystemMaxUse = "500M";
+
+  programs.nh.flake = "/home/senoshy/new-nix-config";
 
   hardware.enableRedistributableFirmware = true;
 
@@ -87,37 +137,37 @@ in {
   console.keyMap = "us-intl";
 
   environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "iHD";
     NIXOS_OZONE_WL = "1";
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
+    XCURSOR_THEME = cursor.name;
+    XCURSOR_SIZE = toString cursor.size;
   };
 
-  networking = {
-    hostName = "anteiku";
-    networkmanager.enable = true;
-  };
-
-  services = {
-    power-profiles-daemon.enable = true;
-    thermald.enable = true;
-    upower.enable = true;
-    fstrim = {
-      enable = true;
-      interval = "weekly";
-    };
+  networking.networkmanager = {
+    enable = true;
+    # Put these before the DNS servers received via DHCP.
+    insertNameservers = ["9.9.9.9" "1.1.1.2"];
   };
 
   services.udev.extraRules = ''
     ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
+    KERNEL=="hidraw*", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="8009", MODE="0660", GROUP="users", TAG+="uaccess"
+    KERNEL=="hidraw*", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="800a", MODE="0660", GROUP="users", TAG+="uaccess"
+    KERNEL=="hidraw*", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="fdfd", MODE="0660", GROUP="users", TAG+="uaccess"
   '';
+
+  boot.kernelParams = ["i915.enable_psr=0" "i915.enable_fbc=1"];
+  boot.initrd.luks.devices.crypted.bypassWorkqueues = true;
 
   zramSwap = {
     enable = true;
     memoryPercent = 50;
-    algorithm = "zstd";
+    algorithm = "lz4";
   };
 
   boot.kernel.sysctl = {
-    "vm.swappiness" = 100;
+    "vm.swappiness" = 150;
     "vm.vfs_cache_pressure" = 50;
     "vm.page-cluster" = 0;
     "vm.dirty_background_ratio" = 5;
@@ -134,16 +184,16 @@ in {
     };
     settings = {
       Theme = {
-        CursorTheme = cursorThemeName;
-        CursorSize = 24;
+        CursorTheme = cursor.name;
+        CursorSize = cursor.size;
       };
     };
   };
 
   systemd.services.display-manager.environment = {
-    XCURSOR_PATH = "${cursorPackage}/share/icons:/run/current-system/sw/share/icons";
-    XCURSOR_THEME = cursorThemeName;
-    XCURSOR_SIZE = "24";
+    XCURSOR_PATH = "${cursor.package}/share/icons:/run/current-system/sw/share/icons";
+    XCURSOR_THEME = cursor.name;
+    XCURSOR_SIZE = toString cursor.size;
   };
 
   programs.qylock = {
@@ -152,21 +202,11 @@ in {
   };
 
   services.gnome.gnome-keyring.enable = lib.mkDefault true;
-  services.dbus.implementation = lib.mkDefault "broker";
 
   security.pam.services = {
     sddm.enableGnomeKeyring = true;
     login.enableGnomeKeyring = true;
-  };
-
-  environment.systemPackages = with pkgs; [
-    cursorPackage
-    gnome-epub-thumbnailer
-  ];
-
-  environment.sessionVariables = {
-    XCURSOR_THEME = cursorThemeName;
-    XCURSOR_SIZE = "24";
+    login.gnupg.enable = true;
   };
 
   programs.hyprland.enable = lib.mkDefault true;
