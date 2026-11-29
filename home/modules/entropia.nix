@@ -39,5 +39,17 @@ in {
         @import url("file://${gtk4Css}");
       '';
     };
+
+    home.activation.restartEntropiaShell = lib.hm.dag.entryAfter ["linkGeneration" "installPackages"] ''
+      if [ -n "''${WAYLAND_DISPLAY:-}" ] && command -v entropia >/dev/null 2>&1; then
+        target_shell="$(readlink -f "${config.xdg.dataHome}/entropia/shell" 2>/dev/null || true)"
+        if [ -n "$target_shell" ] && pgrep -f "quickshell.*entropia-shell" >/dev/null 2>&1; then
+          if ! pgrep -f "quickshell.*$target_shell" >/dev/null 2>&1; then
+            $DRY_RUN_CMD entropia shell -k >/dev/null 2>&1 || true
+            $DRY_RUN_CMD entropia shell -d >/dev/null 2>&1 || true
+          fi
+        fi
+      fi
+    '';
   };
 }
