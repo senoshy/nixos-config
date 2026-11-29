@@ -4,16 +4,7 @@
   ...
 }: final: prev: {
   hyprland = inputs.hyprland.packages.${prev.stdenv.hostPlatform.system}.hyprland;
-
-  thunar = prev.thunar.overrideAttrs (old: {
-    patches = (old.patches or []) ++ [./thunar-icon-view-ellipsize.patch];
-  });
-
-  instaloader = prev.instaloader.overrideAttrs (old: {
-    version = "4.15.3";
-    src = sources.instaloader;
-    patches = (old.patches or []) ++ [./instaloader-feed-first.patch];
-  });
+  xdg-desktop-portal-hyprland = inputs.hyprland.packages.${prev.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
 
   vencord = prev.vencord.overrideAttrs (_: {
     version = "1.15.16";
@@ -38,10 +29,4 @@
     inherit (final) vencord;
     commandLineArgs = "--enable-features=AcceleratedVideoEncoder,AcceleratedVideoDecodeLinuxGL,WaylandWindowDecorations --ignore-gpu-blocklist";
   };
-
-  intel-compute-runtime-legacy1 = prev.intel-compute-runtime-legacy1.overrideAttrs (
-    old: {
-      CXXFLAGS = (old.CXXFLAGS or "") + " -Wno-error=sfinae-incomplete";
-    }
-  );
 }

@@ -1,30 +1,5 @@
 {
   "pins": {
-    "dosega": {
-      "type": "Url",
-      "url": "https://sourceforge.net/projects/dosega/files/DOSEGA-20150901.zip/download",
-      "unpack": false,
-      "hash": "sha256-eTAwKvSU8yURozKlQnLSuT2+LMvUCeSrMWgwOAVakWk="
-    },
-    "instaloader": {
-      "type": "Git",
-      "repository": {
-        "type": "GitHub",
-        "owner": "alimony",
-        "repo": "instaloader"
-      },
-      "branch": "master",
-      "submodules": false,
-      "revision": "83ddd40d40925b98571e18dbd2c582ff0b905e1e",
-      "url": "https://github.com/alimony/instaloader/archive/83ddd40d40925b98571e18dbd2c582ff0b905e1e.tar.gz",
-      "hash": "sha256-E0uOd90X/akHgQwAt5N/FlfNWXA6Nr7b7Mhlx+SQ2A0="
-    },
-    "macos-tahoe-cursors": {
-      "type": "Url",
-      "url": "https://raw.githubusercontent.com/csabika98/macos-tahome-cursors-snap/721ae1ab7d93378afc9e4a96092d456b208b0a83/MacOS-Tahoe-Cursor.zip",
-      "unpack": true,
-      "hash": "sha256-Aze8NHhHb4dYilZkpydwH5HEqFnpwoYnX8tbGwdmW7g="
-    },
     "sf-mono-liga-src": {
       "type": "Git",
       "repository": {
@@ -37,12 +12,6 @@
       "revision": "dc5a3e6fcc2e16ad476b7be3c3c17c2273b260ea",
       "url": "https://github.com/shaunsingh/SFMono-Nerd-Font-Ligaturized/archive/dc5a3e6fcc2e16ad476b7be3c3c17c2273b260ea.tar.gz",
       "hash": "sha256-AYjKrVLISsJWXN6Cj74wXmbJtREkFDYOCRw1t2nVH2w="
-    },
-    "tamzen-ttf": {
-      "type": "Url",
-      "url": "https://github.com/sunaku/tamzen-font/archive/refs/tags/Tamzen-1.11.6.tar.gz",
-      "unpack": true,
-      "hash": "sha256-W5Wqsm5rpzzcbJl2lv6ORAznaAwLcmJ2S6Qo2zIoq9I="
     },
     "vencord": {
       "type": "GitRelease",
