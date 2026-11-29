@@ -3,8 +3,6 @@
     flake-parts.lib.mkFlake {inherit inputs;} {
       systems = ["x86_64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-darwin"];
 
-      debug = true;
-
       _module.args.npins = import ./npins;
 
       imports = [
@@ -44,8 +42,13 @@
     programsdb.inputs.nixpkgs.follows = "nixpkgs";
 
     hyprland = {
-      url = "github:hyprwm/hyprland";
-      inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+      url = "github:hyprwm/Hyprland/v0.57.2";
+      inputs.nixpkgs.url = "github:nixos/nixpkgs/f4a03c008967841f2a0b3cb7c436fc6fc31671f6";
+    };
+
+    entropia = {
+      url = "path:/home/senoshy/projects/entropia-wl/entropia";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     disko = {
@@ -76,11 +79,6 @@
     obsidian-extensions = {
       url = "github:karaolidis/nix-obsidian-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    sf-mono-liga-src = {
-      url = "github:shaunsingh/SFMono-Nerd-Font-Ligaturized";
-      flake = false;
     };
 
     qylock = {

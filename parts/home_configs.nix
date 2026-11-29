@@ -33,12 +33,12 @@ in {
 
           username = lib.mkOption {
             type = lib.types.str;
-            default = builtins.elemAt (lib.strings.split "@" name) 0;
+            default = builtins.elemAt (lib.splitString "@" name) 0;
           };
 
           hostname = lib.mkOption {
             type = lib.types.str;
-            default = builtins.elemAt (lib.strings.split "@" name) 2;
+            default = builtins.elemAt (lib.splitString "@" name) 1;
           };
 
           entryPoint = lib.mkOption {
@@ -118,7 +118,11 @@ in {
           packageModule = {${config.system}.${config.packageName} = config.finalPackage;};
 
           finalHome = inputs.home-manager.lib.homeManagerConfiguration {
-            pkgs = config.nixpkgs.legacyPackages.${config.system};
+            pkgs = import config.nixpkgs {
+              inherit (config) system;
+              overlays = [self.overlays.default];
+              config.allowUnfree = true;
+            };
             extraSpecialArgs.npins = npins;
             modules = config.finalModules;
           };

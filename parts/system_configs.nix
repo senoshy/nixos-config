@@ -101,10 +101,12 @@ in {
               {nix.flakes.enable = true;}
               {system.configurationRevision = self.rev or "${self.dirtyRev or "unknown"}-dirty";}
               {documentation.man.enable = true;}
-              {documentation.man.generateCaches = true;}
+              {documentation.man.cache.enable = false;}
               {nixpkgs.overlays = config.overlays;}
               {nixpkgs.hostPlatform.system = config.system;}
               {programs.command-not-found.enable = true;}
+              inputs.programsdb.nixosModules.programs-sqlite
+              inputs.qylock.nixosModules.default
               inputs.sops-nix.nixosModules.sops
               inputs.disko.nixosModules.disko
             ]
