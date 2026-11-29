@@ -104,8 +104,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1795962134,
-        "narHash": "sha256-hd+Gv+4O+uZwxTwwFeSUG3zg1qF9+g1aRceJP+pOWrs=",
+        "lastModified": 1795963921,
+        "narHash": "sha256-+jdlrn+wjHOd+aL3Srw3AhnWkihCiMg94D3rflLMigg=",
         "path": "/home/senoshy/projects/entropia-wl/entropia",
         "type": "path"
       },
@@ -122,8 +122,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1795959799,
-        "narHash": "sha256-nW89SM/3vg+lhF7M8iaVvoDhs2fz5K14+IM4FSp3Feo=",
+        "lastModified": 1795963886,
+        "narHash": "sha256-wC5GZ2aBfRLxdb4RaSBIEHLEkhvs9BbVarQP4tw5/F4=",
         "path": "/home/senoshy/projects/entropia-wl/entropia-cli",
         "type": "path"
       },
@@ -902,11 +902,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795929904,
-        "narHash": "sha256-JUNbm6opllINi1aXRV3PbHLOeepXwO7ZgSrM2PzHMMQ=",
+        "lastModified": 1795962465,
+        "narHash": "sha256-FzSXMXLZ9z0keGdoiKY3dKqq72UgXuQ7jcDKiqOOVmA=",
         "owner": "wamserma",
         "repo": "flake-programs-sqlite",
-        "rev": "0628975ffda5e43c001654d5930b518df57468c8",
+        "rev": "813dc4f3688e6ce2e01b476eff613745ef392b7e",
         "type": "github"
       },
       "original": {
