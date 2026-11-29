@@ -1,5 +1,4 @@
-{
-  inputs,
+{nix-gaming, ...}: {
   pkgs,
   config,
   lib,
@@ -7,6 +6,10 @@
 }: let
   cfg = config.gaming;
 in {
+  imports = [nix-gaming.nixosModules.platformOptimizations];
+
+  options.gaming.enable = lib.mkEnableOption "gaming";
+
   config = lib.mkIf cfg.enable {
     programs.steam = {
       enable = true;
@@ -36,17 +39,14 @@ in {
       description = "Install Sober from Flathub (Initial Setup)";
       wants = ["network-online.target"];
       after = ["network-online.target"];
-      wantedBy = ["multi-user.target"];
       path = [pkgs.flatpak];
+
+      unitConfig = {
+        ConditionPathExists = "!/var/lib/sober-installed";
+      };
 
       script = ''
         set -eu
-
-        # Exit early if initial setup was already completed
-        if [ -f /var/lib/sober-installed ]; then
-          echo "Sober initial installation already completed. Exiting."
-          exit 0
-        fi
 
         flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
@@ -60,8 +60,39 @@ in {
 
       serviceConfig = {
         Type = "oneshot";
-        RemainAfterExit = true;
         TimeoutStartSec = "20min";
+      };
+    };
+
+    systemd.timers.sober-install = {
+      description = "Run initial Sober Flatpak install after boot";
+      wantedBy = ["timers.target"];
+      unitConfig = {
+        ConditionPathExists = "!/var/lib/sober-installed";
+      };
+      timerConfig = {
+        OnBootSec = "1min";
+        Unit = "sober-install.service";
+      };
+    };
+
+    systemd.services.sober-update = {
+      description = "Update Sober Flatpak";
+      wants = ["network-online.target"];
+      after = ["network-online.target" "sober-install.service"];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${lib.getExe pkgs.flatpak} update --system --noninteractive --assumeyes org.vinegarhq.Sober";
+      };
+    };
+
+    systemd.timers.sober-update = {
+      description = "Daily Sober Flatpak update";
+      wantedBy = ["timers.target"];
+      timerConfig = {
+        OnCalendar = "daily";
+        Persistent = true;
+        RandomizedDelaySec = "30m";
       };
     };
 
@@ -70,7 +101,7 @@ in {
       lutris
       bottles
       prismlauncher
-      inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.osu-stable
+      nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.osu-stable
       r2modman
     ];
   };

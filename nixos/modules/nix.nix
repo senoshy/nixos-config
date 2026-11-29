@@ -3,29 +3,45 @@ _: {
   lib,
   ...
 }: let
-  allowed = config.nix.allowedUnfree;
+  inherit (lib) mkAfter mkDefault;
   kibibyte = 1024;
   mibibyte = 1024 * kibibyte;
   gibibyte = 1024 * mibibyte;
 in {
-  options.nix = {
-    allowedUnfree = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [];
-      description = ''
-        Allows for  unfree packages by their name.
-      '';
+  nixpkgs.config.allowUnfree = true;
+
+  nix.settings = {
+    auto-optimise-store = mkDefault false;
+    # nixpkgs already defines trusted-users = [ "root" ], so mkDefault here is
+    # silently dropped; append @wheel instead so members can pass cache options
+    # to the daemon (needed for the hyprland.cachix.org substituter below).
+    trusted-users = mkAfter ["@wheel"];
+    min-free = mkDefault (2 * gibibyte);
+    max-free = mkDefault (10 * gibibyte);
+    max-jobs = mkDefault 2;
+    cores = mkDefault 4;
+
+    extra-substituters = ["https://hyprland.cachix.org"];
+    extra-trusted-public-keys = [
+      "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+    ];
+  };
+
+  nix.daemonCPUSchedPolicy = "batch";
+  nix.daemonIOSchedClass = "idle";
+  nix.daemonIOSchedPriority = 7;
+
+  programs.nh = {
+    enable = true;
+    clean = {
+      enable = true;
+      dates = "weekly";
+      extraArgs = "--keep-since 30d --keep 5";
     };
   };
 
-  config = lib.mkMerge [
-    (lib.mkIf (allowed != []) {nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) allowed;})
-    {nix.settings.auto-optimise-store = lib.mkDefault true;}
-    {
-      nix.settings.trusted-users = lib.mkDefault ["root" "@wheel"];
-      nix.settings.min-free = lib.mkDefault (5 * gibibyte);
-      nix.settings.max-free = lib.mkDefault (25 * gibibyte);
-      nix.settings.allow-import-from-derivation = lib.mkDefault false;
-    }
-  ];
+  nix.optimise = {
+    automatic = true;
+    dates = "weekly";
+  };
 }
