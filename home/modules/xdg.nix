@@ -1,13 +1,12 @@
-{
+_: {
   pkgs,
   config,
   lib,
   ...
 }: let
-  cfg = config.home.xdg;
+  cfg = config.xdg;
 in {
   config = lib.mkIf cfg.enable {
-    xdg.enable = true;
     xdg.userDirs = let
       homeDir = path: "${config.home.homeDirectory}/${path}";
     in {
@@ -27,7 +26,7 @@ in {
     xdg.mimeApps = {
       enable = true;
       defaultApplications = {
-        "inode/directory" = "thunar.desktop";
+        "inode/directory" = "yazi.desktop";
         "image/jpeg" = "com.interversehq.qView.desktop";
         "image/png" = "com.interversehq.qView.desktop";
         "image/gif" = "com.interversehq.qView.desktop";
@@ -36,10 +35,6 @@ in {
         "image/tiff" = "com.interversehq.qView.desktop";
         "image/avif" = "com.interversehq.qView.desktop";
         "application/pdf" = "org.pwmt.zathura.desktop";
-        "application/x-roblox-place" = "org.vinegarhq.Vinegar.desktop";
-        "application/x-roblox-model" = "org.vinegarhq.Vinegar.desktop";
-        "x-scheme-handler/roblox-studio" = "org.vinegarhq.Vinegar.desktop";
-        "x-scheme-handler/roblox-studio-auth" = "org.vinegarhq.Vinegar.desktop";
       };
     };
 
@@ -51,16 +46,16 @@ in {
         hyprland = {
           default = [
             "hyprland"
-            "kde"
+            "gtk"
           ];
-          "org.freedesktop.impl.portal.FileChooser" = ["kde"];
+          "org.freedesktop.impl.portal.FileChooser" = ["gtk"];
         };
       };
 
       xdgOpenUsePortal = true;
 
       extraPortals = with pkgs; [
-        xdg-desktop-portal-kde
+        xdg-desktop-portal-gtk
         xdg-desktop-portal-hyprland
       ];
     };

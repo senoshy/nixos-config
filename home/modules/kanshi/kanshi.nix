@@ -1,14 +1,12 @@
-{
+_: {
   config,
   lib,
-  pkgs,
   ...
 }: let
-  cfg = config.home.kanshi;
+  cfg = config.services.kanshi;
 in {
   config = lib.mkIf cfg.enable {
     services.kanshi = {
-      enable = true;
       systemdTarget = "graphical-session.target";
       settings = [
         {
@@ -18,17 +16,14 @@ in {
               {
                 criteria = "HDMI-A-1";
                 status = "enable";
-                mode = "1920x1080@60.00Hz";
-                position = "1366,0";
+                mode = "1920x1080@120.00Hz";
+                position = "0,0";
               }
               {
                 criteria = "eDP-1";
-                status = "enable";
-                mode = "1366x768@59.97Hz";
-                position = "0,0";
+                status = "disable";
               }
             ];
-            exec = [(toString ./kanshi-workspaces)];
           };
         }
         {
