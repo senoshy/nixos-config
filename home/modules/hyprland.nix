@@ -6,9 +6,6 @@
 }: let
   cfg = config.home.hyprland;
 
-  # 0.57 dropped `hyprctl keyword`, so set the option through the Lua config API.
-  # Without it a locker cannot take the lock after Hyprland restarts into a
-  # locked session, which leaves a lockdead screen nobody can unlock.
   qylockRestore = pkgs.writeShellScriptBin "qylock-lock-restore" ''
     hyprctl eval 'hl.config({ misc = { allow_session_lock_restore = true } })' >/dev/null 2>&1 || true
     exec qylock-lock "$@"
@@ -53,6 +50,11 @@ in {
       };
       cliphist.enable = true;
     };
+
+    systemd.user.services.cliphist.Service.ExecStart = lib.mkForce (
+      "${lib.getExe' pkgs.wl-clipboard "wl-paste"} --type text --watch "
+      + "${lib.getExe pkgs.cliphist} ${lib.escapeShellArgs config.services.cliphist.extraOptions} store"
+    );
 
     home.packages = with pkgs; [
       qylockRestore
