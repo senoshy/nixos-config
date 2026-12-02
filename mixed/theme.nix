@@ -1,9 +1,9 @@
 {pkgs, ...}: {
   config.lib.theme = {
     cursor = {
-      package = pkgs.aosp-cursors;
-      name = "aosp-cursors";
-      size = 24;
+      package = pkgs.windows-cursors-modern;
+      name = "windows-cursors-modern-white";
+      size = 20;
     };
   };
 }
