@@ -76,6 +76,7 @@ in {
       "audio"
       "docker"
       "adbusers"
+      "gamemode"
     ];
   };
 
@@ -88,6 +89,9 @@ in {
       intel-compute-runtime-legacy1
       libva-vdpau-driver
       libvdpau-va-gl
+    ];
+    extraPackages32 = with pkgs.pkgsi686Linux; [
+      intel-media-driver
     ];
   };
 
@@ -111,6 +115,7 @@ in {
   services.udisks2.enable = true;
   services.power-profiles-daemon.enable = true;
   services.thermald.enable = true;
+  services.irqbalance.enable = true;
   services.upower.enable = true;
   services.fstrim = {
     enable = true;
@@ -125,7 +130,7 @@ in {
   services.smartd.enable = true;
   services.journald.settings.Journal.SystemMaxUse = "500M";
 
-  programs.nh.flake = "/home/senoshy/new-nix-config";
+  programs.nh.flake = "/home/senoshy/nixos-config";
 
   hardware.enableRedistributableFirmware = true;
 
@@ -155,9 +160,16 @@ in {
     KERNEL=="hidraw*", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="8009", MODE="0660", GROUP="users", TAG+="uaccess"
     KERNEL=="hidraw*", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="800a", MODE="0660", GROUP="users", TAG+="uaccess"
     KERNEL=="hidraw*", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="fdfd", MODE="0660", GROUP="users", TAG+="uaccess"
+    # Prevent USB autosuspend from wedging the Ajazz AK820 Pro 2.4 GHz receiver
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0c45", ATTR{idProduct}=="fdfd", TEST=="power/control", ATTR{power/control}="on"
   '';
 
-  boot.kernelParams = ["i915.enable_psr=0" "i915.enable_fbc=1"];
+  boot.kernelParams = [
+    "i915.enable_psr=0"
+    "i915.enable_fbc=1"
+    # HID_QUIRK_ALWAYS_POLL (0x0400) keeps the 0c45:fdfd 2.4 GHz dongle from silently stalling
+    "usbhid.quirks=0x0c45:0xfdfd:0x00000400"
+  ];
   boot.initrd.luks.devices.crypted.bypassWorkqueues = true;
 
   zramSwap = {
@@ -166,12 +178,16 @@ in {
     algorithm = "lz4";
   };
 
+  boot.kernelModules = ["tcp_bbr"];
+
   boot.kernel.sysctl = {
     "vm.swappiness" = 150;
     "vm.vfs_cache_pressure" = 50;
     "vm.page-cluster" = 0;
     "vm.dirty_background_ratio" = 5;
     "vm.dirty_ratio" = 10;
+    "net.core.default_qdisc" = "fq";
+    "net.ipv4.tcp_congestion_control" = "bbr";
   };
 
   services.displayManager.defaultSession = lib.mkDefault "hyprland-uwsm";
