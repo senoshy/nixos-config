@@ -22,10 +22,40 @@ in {
       extraCompatPackages = [pkgs.proton-ge-bin];
     };
 
+    boot.kernelModules = ["ntsync"];
+
+    services.udev.extraRules = ''
+      KERNEL=="ntsync", MODE="0666"
+    '';
+
+    services.scx-loader = {
+      enable = true;
+      config = {
+        default_sched = "scx_lavd";
+        default_mode = "Auto";
+      };
+    };
+
+    services.ananicy = {
+      enable = true;
+      package = pkgs.ananicy-cpp;
+      rulesProvider = pkgs.ananicy-rules-cachyos;
+    };
+
+    environment.sessionVariables = {
+      MESA_SHADER_CACHE_MAX_SIZE = "8G";
+    };
+
     programs.gamemode = {
       enable = true;
       enableRenice = true;
       settings = {
+        general = {
+          renice = 10;
+          ioprio = 0;
+          inhibit_screensaver = 1;
+          desiredgov = "performance";
+        };
         custom = {
           start = "${pkgs.libnotify}/bin/notify-send 'GameMode started'";
           end = "${pkgs.libnotify}/bin/notify-send 'GameMode ended'";
@@ -33,7 +63,10 @@ in {
       };
     };
 
-    programs.gamescope.enable = true;
+    programs.gamescope = {
+      enable = true;
+      capSysNice = false;
+    };
 
     systemd.services.sober-install = {
       description = "Install Sober from Flathub (Initial Setup)";
@@ -54,7 +87,6 @@ in {
           flatpak install --system --noninteractive --assumeyes flathub org.vinegarhq.Sober
         fi
 
-        # Create marker file to signal successful completion
         touch /var/lib/sober-installed
       '';
 
