@@ -104,8 +104,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1796212383,
-        "narHash": "sha256-W9vAGHLn2a0q6ocsm0HFenZ1srw6p2SW6bQHh8dmKbA=",
+        "lastModified": 1796218407,
+        "narHash": "sha256-T1CewfgLgcO1YAlDdi76CtbU5xSSIj4JgsrQdoqUHpQ=",
         "path": "/home/senoshy/projects/entropia-wl/entropia",
         "type": "path"
       },
@@ -141,8 +141,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1796210696,
-        "narHash": "sha256-os7WLYoddxYVcfJpeT7j1Nqzo7f6pIFoqVm9qbjF3s0=",
+        "lastModified": 1796218346,
+        "narHash": "sha256-ChHbp0MpYrX8k8VyUhTqjlR7D/KYXenD7L9f1XzFfZk=",
         "path": "/home/senoshy/projects/entropia-wl/shell",
         "type": "path"
       },
