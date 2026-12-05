@@ -104,8 +104,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1796218407,
-        "narHash": "sha256-T1CewfgLgcO1YAlDdi76CtbU5xSSIj4JgsrQdoqUHpQ=",
+        "lastModified": 1796478502,
+        "narHash": "sha256-3iU6XrS+qLkidyro5EwCyTVFrx5loOiovm9Fd8opP0E=",
         "path": "/home/senoshy/projects/entropia-wl/entropia",
         "type": "path"
       },
@@ -122,13 +122,31 @@
         ]
       },
       "locked": {
-        "lastModified": 1796211023,
-        "narHash": "sha256-WuQeQlia39iZD6Xjzxo/omcIKcgrNPcMWxFdiZsGsp0=",
+        "lastModified": 1796417694,
+        "narHash": "sha256-/eDjnsk6Z4Su6rEary57jlYz+xl1cp1HCN1YGi4gkRo=",
         "path": "/home/senoshy/projects/entropia-wl/cli",
         "type": "path"
       },
       "original": {
         "path": "/home/senoshy/projects/entropia-wl/cli",
+        "type": "path"
+      }
+    },
+    "entropia-nvim": {
+      "inputs": {
+        "nixpkgs": [
+          "nvim-config",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796256224,
+        "narHash": "sha256-NJ9NRuXMPVsagJ89Xh0IGTgVsn6ioiVTlP1j+kxoCaI=",
+        "path": "/home/senoshy/projects/entropia-wl/nvim",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/senoshy/projects/entropia-wl/nvim",
         "type": "path"
       }
     },
@@ -141,8 +159,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1796218346,
-        "narHash": "sha256-ChHbp0MpYrX8k8VyUhTqjlR7D/KYXenD7L9f1XzFfZk=",
+        "lastModified": 1796269041,
+        "narHash": "sha256-1Mm0eWbn8/gMeTi2aw5Eurrp27xO6KlsFemwCaqf5vY=",
         "path": "/home/senoshy/projects/entropia-wl/shell",
         "type": "path"
       },
@@ -159,8 +177,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1796210561,
-        "narHash": "sha256-+/AZwIdKsLaMvRet8AaI1CD2NJsk6RnYrClfwAHR4wg=",
+        "lastModified": 1796333686,
+        "narHash": "sha256-I+AwYpHGb8IAu8XXMYDePrN7TgXaIMOnCB6ikMrIZtE=",
         "path": "/home/senoshy/projects/entropia-wl/spaces",
         "type": "path"
       },
@@ -378,11 +396,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796206379,
-        "narHash": "sha256-Z+u6dgTfVBXKv9xWGMzQif/OOcCyhJhVuqHYYIzYuA0=",
+        "lastModified": 1796442876,
+        "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "295f61acff826eaff102259e13a929d6d35bea12",
+        "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
         "type": "github"
       },
       "original": {
@@ -741,11 +759,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796138248,
-        "narHash": "sha256-Tew6kqsYFNXzV93owowZhZuZxFpvQzmrL93UlTbsmhI=",
+        "lastModified": 1796453926,
+        "narHash": "sha256-Zk1LSe1WEHgtem2vpzKxRkw0w8KAtN96fycrTDlN+4E=",
         "owner": "fufexan",
         "repo": "nix-gaming",
-        "rev": "6dad6b06a762ebd57a8134aa89d68838070d897d",
+        "rev": "fa9ae40c324bc024e75951002c38d7d20c3f35fe",
         "type": "github"
       },
       "original": {
@@ -834,16 +852,17 @@
     "nvim-config": {
       "inputs": {
         "alejandra": "alejandra",
+        "entropia-nvim": "entropia-nvim",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1795967220,
-        "narHash": "sha256-qYXxZLJBm5gJvi9mjlEcYh4Pl7qSRxxV8V8q0NBOv1E=",
+        "lastModified": 1796476541,
+        "narHash": "sha256-lXvFhohVFqgEYPPjx+CASLuw/8932O5Dujfb8MHtmL8=",
         "owner": "senoshy",
         "repo": "nvim-config",
-        "rev": "179e5b3509c41dd7875df0a60b3fe558ef043044",
+        "rev": "f9b1d3869181700426f34fb792c4553fa38c4856",
         "type": "github"
       },
       "original": {
@@ -860,11 +879,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796167302,
-        "narHash": "sha256-0d82s43ICPhVfvBOVnAalNPOoBIlRH/tCXR8CyybnDg=",
+        "lastModified": 1796363271,
+        "narHash": "sha256-IrvH1R+O8JQ2SDSZm5/G3ueDODsD3yTd+HraBt0g6yI=",
         "owner": "karaolidis",
         "repo": "nix-obsidian-extensions",
-        "rev": "eed5c31a27db6f97acca540ef610275bd997e06b",
+        "rev": "e986efb1a19671825f5da5d89efa1dac04ddeb1e",
         "type": "github"
       },
       "original": {
@@ -902,11 +921,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796164237,
-        "narHash": "sha256-UYShKB+fKmLFzEYRtjNymwWRLWtEZSlngjimN0hcv7I=",
+        "lastModified": 1796462995,
+        "narHash": "sha256-pc3qjQ4EtSwJ31e/bCRSp3NF51LQ4wXg/HlQtt6cG0A=",
         "owner": "wamserma",
         "repo": "flake-programs-sqlite",
-        "rev": "6ef22eb307f27115043c45f673451bbe5283bda6",
+        "rev": "615c6342b4b79868a598ea9a6a6cdab60a7bf4c0",
         "type": "github"
       },
       "original": {
@@ -924,11 +943,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796141847,
-        "narHash": "sha256-fgGuam5jr1qb+iT8hZhklvI/GHIMt9Qglx66uKK6FM8=",
+        "lastModified": 1796301849,
+        "narHash": "sha256-Wkcg1iyJQYo5UmrLfb6XxI7U6an4TUH+MdVY96EHeGA=",
         "owner": "Darkkal44",
         "repo": "qylock",
-        "rev": "3b4edd6343b6b5829133aa68de89e80dfb8566a3",
+        "rev": "4bf1400a0383695fb6d3e12b28c35f996a3db9a4",
         "type": "github"
       },
       "original": {
@@ -978,11 +997,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795471345,
-        "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
+        "lastModified": 1796303628,
+        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
+        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
         "type": "github"
       },
       "original": {
