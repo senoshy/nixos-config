@@ -89,7 +89,7 @@ in {
 
         config = {
           configFolder = "${self}/nixos/configurations";
-          entryPoint = import "${config.configFolder}/${name}.nix" (inputs // {inherit self;});
+          entryPoint = "${config.configFolder}/${name}.nix";
           bootloader = "${config.configFolder}/bootloader/${name}.nix";
           hardware = "${config.configFolder}/hardware/${name}.nix";
           disko = "${config.configFolder}/disko/${name}.nix";

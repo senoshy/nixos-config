@@ -1,9 +1,9 @@
 // i do prefer to use this as my "override preferences" than use betterfox.js file to do it, because if something changes, i just update the betterfox.js file without needed to keep my overrides manually
 
-// fonts: proportional text uses Open Sans; mono stays JetBrains Mono.
-// Open Sans installed via pkgs.open-sans; DejaVu kept as the generic fallback.
+// fonts: proportional text uses Open Sans; serif uses Noto Serif; mono stays JetBrains Mono.
+// Open Sans installed via pkgs.open-sans; Noto Serif via pkgs.noto-fonts.
 user_pref("font.name.sans-serif.x-western", "Open Sans");
-user_pref("font.name.serif.x-western", "DejaVu Serif");
+user_pref("font.name.serif.x-western", "Noto Serif");
 user_pref("font.name.monospace.x-western", "JetBrainsMono Nerd Font");
 
 // load chrome/userChrome.css so the browser UI (sidebar, urlbar, tabs) can be styled
@@ -22,7 +22,7 @@ user_pref("browser.shell.checkDefaultBrowser", false);
 user_pref("browser.translations.alwaysTranslateLanguages", "");
 user_pref("browser.translations.automaticallyPopup", false);
 
-// telemetry / background services (Betterfox is not loaded, so these were default-on)
+// telemetry / background services
 user_pref("toolkit.telemetry.enabled", false);
 user_pref("toolkit.telemetry.unified", false);
 user_pref("toolkit.telemetry.archive.enabled", false);

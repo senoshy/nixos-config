@@ -1,15 +1,15 @@
 {
-  outputs = {flake-parts, ...} @ inputs:
+  outputs = {flake-parts, ...} @ inputs: let
+    npins = import ./npins;
+  in
     flake-parts.lib.mkFlake {inherit inputs;} {
       systems = ["x86_64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-darwin"];
 
-      _module.args.npins = import ./npins;
+      _module.args.npins = npins;
 
       imports = [
         ./parts/auxiliary.nix
         ./parts/home_configs.nix
-        ./parts/home_modules.nix
-        ./parts/nixos_modules.nix
         ./parts/system_configs.nix
 
         ./nixos/configurations
@@ -19,17 +19,15 @@
         ./nixos/modules
 
         ./packages
+        ./checks
       ];
 
       flake = {
         overlays.default = (import ./overlays) {
-          inherit inputs;
-          sources = import ./npins;
+          inherit inputs npins;
         };
 
-        mixedModules = import ./mixed inputs;
-
-        checks.x86_64-linux = import ./checks inputs;
+        mixedModules = import ./mixed;
       };
     };
 
@@ -71,6 +69,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    darling-lol.url = "github:lucannez64/darling-lol";
+
     nvim-config = {
       url = "github:senoshy/nvim-config";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -89,6 +89,11 @@
     betterfox = {
       url = "github:yokoffing/Betterfox";
       flake = false;
+    };
+
+    winxp-cursors = {
+      url = "github:senoshy/winxp-cursors";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 }

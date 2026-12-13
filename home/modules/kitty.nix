@@ -1,4 +1,5 @@
-{entropia, ...}: {
+{
+  entropia,
   config,
   lib,
   pkgs,
@@ -41,6 +42,6 @@ in {
 
   config = lib.mkIf cfg.enable {
     home.packages = [pkgs.kitty];
-    home.file."${config.home.homeDirectory}/.config/kitty/colors.conf".text = fallbackTheme;
+    xdg.configFile."kitty/colors.conf".text = fallbackTheme;
   };
 }

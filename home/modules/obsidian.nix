@@ -1,4 +1,5 @@
-{obsidian-extensions, ...}: {
+{
+  obsidian-extensions,
   pkgs,
   config,
   lib,

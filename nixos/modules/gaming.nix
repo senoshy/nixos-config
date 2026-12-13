@@ -1,4 +1,6 @@
-{nix-gaming, ...}: {
+{
+  nix-gaming,
+  darling-lol,
   pkgs,
   config,
   lib,
@@ -13,12 +15,11 @@ in {
   config = lib.mkIf cfg.enable {
     programs.steam = {
       enable = true;
+      package = pkgs.steamWithMillennium;
       protontricks.enable = true;
       remotePlay.openFirewall = true;
-      gamescopeSession.enable = true;
       dedicatedServer.openFirewall = true;
       platformOptimizations.enable = true;
-      extraPackages = [pkgs.gamescope];
       extraCompatPackages = [pkgs.proton-ge-bin];
     };
 
@@ -27,20 +28,6 @@ in {
     services.udev.extraRules = ''
       KERNEL=="ntsync", MODE="0666"
     '';
-
-    services.scx-loader = {
-      enable = true;
-      config = {
-        default_sched = "scx_lavd";
-        default_mode = "Auto";
-      };
-    };
-
-    services.ananicy = {
-      enable = true;
-      package = pkgs.ananicy-cpp;
-      rulesProvider = pkgs.ananicy-rules-cachyos;
-    };
 
     environment.sessionVariables = {
       MESA_SHADER_CACHE_MAX_SIZE = "8G";
@@ -55,17 +42,13 @@ in {
           ioprio = 0;
           inhibit_screensaver = 1;
           desiredgov = "performance";
+          defaultgov = "powersave";
         };
         custom = {
           start = "${pkgs.libnotify}/bin/notify-send 'GameMode started'";
           end = "${pkgs.libnotify}/bin/notify-send 'GameMode ended'";
         };
       };
-    };
-
-    programs.gamescope = {
-      enable = true;
-      capSysNice = false;
     };
 
     systemd.services.sober-install = {
@@ -134,6 +117,7 @@ in {
       bottles
       prismlauncher
       nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.osu-stable
+      darling-lol.packages.${pkgs.stdenv.hostPlatform.system}.default
       r2modman
     ];
   };

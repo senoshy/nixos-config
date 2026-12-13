@@ -1,4 +1,5 @@
-{entropia, ...}: {
+{
+  entropia,
   pkgs,
   config,
   lib,
@@ -51,10 +52,33 @@ in {
       cliphist.enable = true;
     };
 
-    systemd.user.services.cliphist.Service.ExecStart = lib.mkForce (
-      "${lib.getExe' pkgs.wl-clipboard "wl-paste"} --type text --watch "
-      + "${lib.getExe pkgs.cliphist} ${lib.escapeShellArgs config.services.cliphist.extraOptions} store"
-    );
+    xdg.configFile."uwsm/env-hyprland".text = ''
+      export QT_QPA_PLATFORMTHEME=qt6ct
+    '';
+
+    systemd.user.services = {
+      hyprpolkitagent.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
+      cliphist = {
+        Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
+        Service.ExecStart = lib.mkForce (
+          "${lib.getExe' pkgs.wl-clipboard "wl-paste"} --type text --watch "
+          + "${lib.getExe pkgs.cliphist} ${lib.escapeShellArgs config.services.cliphist.extraOptions} store"
+        );
+      };
+      cliphist-images.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
+      network-manager-applet = lib.mkIf config.services.network-manager-applet.enable {
+        Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
+      };
+      entropia-shell = lib.mkIf config.home.entropia.enable {
+        Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
+      };
+      kanshi = lib.mkIf config.services.kanshi.enable {
+        Unit.ConditionEnvironment = lib.mkForce [
+          "WAYLAND_DISPLAY"
+          "XDG_CURRENT_DESKTOP=Hyprland"
+        ];
+      };
+    };
 
     home.packages = with pkgs; [
       qylockRestore

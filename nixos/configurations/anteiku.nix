@@ -1,4 +1,5 @@
-{self, ...} @ inputs: {
+{
+  self,
   config,
   pkgs,
   lib,
@@ -7,6 +8,7 @@
   inherit (config.lib.theme) cursor;
 in {
   audio.enable = true;
+  desktop.enable = true;
   gaming.enable = true;
   programs.zsh.enable = true;
   browsers.chromium.enable = true;
@@ -22,6 +24,8 @@ in {
     wget
     unzip
     ripgrep
+    intellij-idea
+    rust-rover
     zoxide
     zip
     cursor.package
@@ -68,6 +72,7 @@ in {
     hashedPasswordFile = config.sops.secrets.password_senoshy.path;
     home = "/home/senoshy";
     isNormalUser = true;
+    autoSubUidGidRange = true;
     description = "senoshy";
     extraGroups = [
       "networkmanager"
@@ -85,38 +90,19 @@ in {
     enable32Bit = true;
     extraPackages = with pkgs; [
       intel-media-driver
-      intel-vaapi-driver
       intel-compute-runtime-legacy1
-      libva-vdpau-driver
-      libvdpau-va-gl
     ];
     extraPackages32 = with pkgs.pkgsi686Linux; [
       intel-media-driver
     ];
   };
 
-  xdg.portal.enable = true;
-
-  services.dbus = {
-    packages = [pkgs.dconf];
-    implementation = lib.mkDefault "broker";
-  };
-
-  programs.dconf.enable = true;
-  programs.xfconf.enable = true;
   programs.nix-ld.enable = true;
 
   hardware.bluetooth.enable = true;
   hardware.logitech.wireless.enable = true;
-  services.blueman.enable = true;
-  services.ratbagd.enable = true;
-  services.flatpak.enable = true;
-  services.gvfs.enable = true;
-  services.udisks2.enable = true;
   services.power-profiles-daemon.enable = true;
   services.thermald.enable = true;
-  services.irqbalance.enable = true;
-  services.upower.enable = true;
   services.fstrim = {
     enable = true;
     interval = "weekly";
@@ -127,6 +113,7 @@ in {
   };
   services.fwupd.enable = true;
   services.earlyoom.enable = true;
+  systemd.oomd.enable = false;
   services.smartd.enable = true;
   services.journald.settings.Journal.SystemMaxUse = "500M";
 
@@ -143,10 +130,6 @@ in {
 
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "iHD";
-    NIXOS_OZONE_WL = "1";
-    ELECTRON_OZONE_PLATFORM_HINT = "auto";
-    XCURSOR_THEME = cursor.name;
-    XCURSOR_SIZE = toString cursor.size;
   };
 
   networking.networkmanager = {
@@ -160,15 +143,13 @@ in {
     KERNEL=="hidraw*", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="8009", MODE="0660", GROUP="users", TAG+="uaccess"
     KERNEL=="hidraw*", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="800a", MODE="0660", GROUP="users", TAG+="uaccess"
     KERNEL=="hidraw*", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="fdfd", MODE="0660", GROUP="users", TAG+="uaccess"
-    # Prevent USB autosuspend from wedging the Ajazz AK820 Pro 2.4 GHz receiver
-    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0c45", ATTR{idProduct}=="fdfd", TEST=="power/control", ATTR{power/control}="on"
   '';
+
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
   boot.kernelParams = [
     "i915.enable_psr=0"
     "i915.enable_fbc=1"
-    # HID_QUIRK_ALWAYS_POLL (0x0400) keeps the 0c45:fdfd 2.4 GHz dongle from silently stalling
-    "usbhid.quirks=0x0c45:0xfdfd:0x00000400"
   ];
   boot.initrd.luks.devices.crypted.bypassWorkqueues = true;
 
@@ -181,52 +162,14 @@ in {
   boot.kernelModules = ["tcp_bbr"];
 
   boot.kernel.sysctl = {
-    "vm.swappiness" = 150;
+    "vm.swappiness" = 60;
     "vm.vfs_cache_pressure" = 50;
     "vm.page-cluster" = 0;
-    "vm.dirty_background_ratio" = 5;
-    "vm.dirty_ratio" = 10;
+    "vm.dirty_background_bytes" = 67108864;
+    "vm.dirty_bytes" = 268435456;
     "net.core.default_qdisc" = "fq";
     "net.ipv4.tcp_congestion_control" = "bbr";
   };
-
-  services.displayManager.defaultSession = lib.mkDefault "hyprland-uwsm";
-
-  services.displayManager.sddm = {
-    enable = lib.mkDefault true;
-    wayland = {
-      enable = lib.mkDefault true;
-      compositor = lib.mkDefault "kwin";
-    };
-    settings = {
-      Theme = {
-        CursorTheme = cursor.name;
-        CursorSize = cursor.size;
-      };
-    };
-  };
-
-  systemd.services.display-manager.environment = {
-    XCURSOR_PATH = "${cursor.package}/share/icons:/run/current-system/sw/share/icons";
-    XCURSOR_THEME = cursor.name;
-    XCURSOR_SIZE = toString cursor.size;
-  };
-
-  programs.qylock = {
-    enable = true;
-    theme = "nier-automata";
-  };
-
-  services.gnome.gnome-keyring.enable = lib.mkDefault true;
-
-  security.pam.services = {
-    sddm.enableGnomeKeyring = true;
-    login.enableGnomeKeyring = true;
-    login.gnupg.enable = true;
-  };
-
-  programs.hyprland.enable = lib.mkDefault true;
-  programs.hyprland.withUWSM = lib.mkDefault true;
 
   system.stateVersion = "26.05";
 }

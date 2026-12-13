@@ -12,22 +12,6 @@
       "revision": "dc5a3e6fcc2e16ad476b7be3c3c17c2273b260ea",
       "url": "https://github.com/shaunsingh/SFMono-Nerd-Font-Ligaturized/archive/dc5a3e6fcc2e16ad476b7be3c3c17c2273b260ea.tar.gz",
       "hash": "sha256-AYjKrVLISsJWXN6Cj74wXmbJtREkFDYOCRw1t2nVH2w="
-    },
-    "vencord": {
-      "type": "GitRelease",
-      "repository": {
-        "type": "GitHub",
-        "owner": "Vendicated",
-        "repo": "Vencord"
-      },
-      "pre_releases": false,
-      "version_upper_bound": null,
-      "release_prefix": null,
-      "submodules": false,
-      "version": "v1.15.16",
-      "revision": "383409e6a6ec9008ee8a7496500f1e75f17824d1",
-      "url": "https://api.github.com/repos/Vendicated/Vencord/tarball/refs/tags/v1.15.16",
-      "hash": "sha256-aUJubLJpyLAZWiOezqFxPY6oVPgWVPQpajFqrJvrO9U="
     }
   },
   "version": 8

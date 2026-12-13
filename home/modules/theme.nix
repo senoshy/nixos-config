@@ -1,4 +1,4 @@
-_: {
+{
   config,
   lib,
   pkgs,
@@ -17,6 +17,11 @@ in {
       "org/gnome/desktop/interface" = {
         cursor-theme = cursor.name;
         cursor-size = cursor.size;
+        font-name = "Inter 11";
+        monospace-font-name = "JetBrainsMono Nerd Font 10";
+        font-antialiasing = "rgba";
+        font-hinting = "slight";
+        font-rgba-order = "rgb";
       };
     };
 
@@ -29,8 +34,19 @@ in {
       enable = true;
       colorScheme = "dark";
 
-      gtk3.extraConfig.gtk-decoration-layout = "";
-      gtk4.extraConfig.gtk-decoration-layout = "";
+      gtk3.extraConfig = {
+        gtk-xft-antialias = 1;
+        gtk-xft-hinting = 1;
+        gtk-xft-hintstyle = "hintslight";
+        gtk-xft-rgba = "rgb";
+      };
+      gtk4.extraConfig = {
+        gtk-hint-font-metrics = 1;
+        gtk-xft-antialias = 1;
+        gtk-xft-hinting = 1;
+        gtk-xft-hintstyle = "hintslight";
+        gtk-xft-rgba = "rgb";
+      };
 
       font = {
         name = "Inter";
@@ -60,11 +76,6 @@ in {
       ];
     };
 
-    qt = {
-      enable = true;
-      platformTheme.name = "qt6ct";
-    };
-
     home.packages = with pkgs; [
       glib
       gsettings-desktop-schemas
@@ -79,31 +90,25 @@ in {
       libsForQt5.qt5ct
     ];
 
-    home.file = {
-      "${config.home.homeDirectory}/.config/kdeglobals".text = ''
-        [General]
-        ColorScheme=BreezeDark
-
-        [Icons]
-        Theme=Papirus-Dark
-
-        [KFileDialog Settings]
-        Places Icons Auto-resize=false
-        Places Icons Static Size=22
-        Preview Thumbnails=true
-        Preview Width=280
-      '';
-
-      "${config.home.homeDirectory}/.config/qt5ct/qt5ct.conf".text = ''
+    xdg.configFile = {
+      "qt5ct/qt5ct.conf".text = ''
         [Appearance]
         style=windows
         icon_theme=Papirus-Dark
+
+        [Fonts]
+        fixed="JetBrainsMono Nerd Font,10,-1,5,50,0,0,0,0,0"
+        general="Inter,11,-1,5,50,0,0,0,0,0"
       '';
 
-      "${config.home.homeDirectory}/.config/qt6ct/qt6ct.conf".text = ''
+      "qt6ct/qt6ct.conf".text = ''
         [Appearance]
         style=windows
         icon_theme=Papirus-Dark
+
+        [Fonts]
+        fixed="JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0"
+        general="Inter,11,-1,5,400,0,0,0,0,0"
       '';
     };
   };

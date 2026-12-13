@@ -1,8 +1,8 @@
 {pkgs, ...}: {
   config.lib.theme = {
     cursor = {
-      package = pkgs.windows-cursors-modern;
-      name = "windows-cursors-modern-white";
+      package = pkgs.winxp-cursors;
+      name = "WinXP";
       size = 20;
     };
   };

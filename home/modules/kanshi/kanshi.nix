@@ -1,4 +1,4 @@
-_: {
+{
   config,
   lib,
   ...
@@ -18,6 +18,7 @@ in {
                 status = "enable";
                 mode = "1920x1080@120.00Hz";
                 position = "0,0";
+                scale = 1.0;
               }
               {
                 criteria = "eDP-1";

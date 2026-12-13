@@ -45,11 +45,6 @@ in {
             type = lib.types.unspecified;
           };
 
-          entryPointCalled = lib.mkOption {
-            type = lib.types.unspecified;
-            readOnly = true;
-          };
-
           base = lib.mkOption {
             type = lib.types.str;
             readOnly = true;
@@ -93,7 +88,6 @@ in {
 
         config = lib.mkIf config.enable {
           entryPoint = lib.mkDefault "${self}/home/configurations/${config.username}@${config.hostname}.nix";
-          entryPointCalled = lib.modules.importApply config.entryPoint (inputs // {inherit self;});
           base =
             if lib.strings.hasSuffix "-darwin" config.system
             then "Users"
@@ -102,7 +96,7 @@ in {
 
           finalModules =
             [
-              config.entryPointCalled
+              config.entryPoint
               {home = {inherit (config) username homeDirectory;};}
               {systemd.user.startServices = "sd-switch";}
               {news.display = "silent";}
@@ -123,7 +117,7 @@ in {
               overlays = [self.overlays.default];
               config.allowUnfree = true;
             };
-            extraSpecialArgs.npins = npins;
+            extraSpecialArgs = inputs // {inherit self npins;};
             modules = config.finalModules;
           };
         };

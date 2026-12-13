@@ -73,6 +73,24 @@
         "type": "github"
       }
     },
+    "darling-lol": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1796837111,
+        "narHash": "sha256-srhiLM5WJ90L6+tPY+AK8hU3W/V+CZXb4EpJpJ8indg=",
+        "owner": "lucannez64",
+        "repo": "darling-lol",
+        "rev": "152173b2992e301e2a6b6242b47bfa79ae775f10",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lucannez64",
+        "repo": "darling-lol",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -104,8 +122,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1796478502,
-        "narHash": "sha256-3iU6XrS+qLkidyro5EwCyTVFrx5loOiovm9Fd8opP0E=",
+        "lastModified": 1796832130,
+        "narHash": "sha256-N/BZGZcDH8tc9JoRCGwQamjW0ITEvWjgyiW+9+U/17g=",
         "path": "/home/senoshy/projects/entropia-wl/entropia",
         "type": "path"
       },
@@ -140,7 +158,7 @@
         ]
       },
       "locked": {
-        "lastModified": 1796256224,
+        "lastModified": 1796331827,
         "narHash": "sha256-NJ9NRuXMPVsagJ89Xh0IGTgVsn6ioiVTlP1j+kxoCaI=",
         "path": "/home/senoshy/projects/entropia-wl/nvim",
         "type": "path"
@@ -159,8 +177,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1796269041,
-        "narHash": "sha256-1Mm0eWbn8/gMeTi2aw5Eurrp27xO6KlsFemwCaqf5vY=",
+        "lastModified": 1796581148,
+        "narHash": "sha256-BjseW2CA2c4JUh2XAVZTWGR8BEF5cAMcmVBzsheeEWM=",
         "path": "/home/senoshy/projects/entropia-wl/shell",
         "type": "path"
       },
@@ -479,7 +497,7 @@
         "hyprutils": "hyprutils",
         "hyprwayland-scanner": "hyprwayland-scanner",
         "hyprwire": "hyprwire",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "pre-commit-hooks": "pre-commit-hooks",
         "systems": "systems_2",
         "xdph": "xdph"
@@ -774,17 +792,17 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1794042290,
-        "narHash": "sha256-ziZn2PvCJE5JEEpqTdxXwJpPB+L3YqoCpTAMCzyaP3U=",
+        "lastModified": 1791956154,
+        "narHash": "sha256-jBYGPi4udQ9uo4KQp9m2J0546nJVQitG15gvZSaVVAs=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
+        "rev": "55bfb4d7437bd4e09ab7cba58a43bd68eb310044",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
+        "ref": "nixos-unstable",
         "repo": "nixpkgs",
-        "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
         "type": "github"
       }
     },
@@ -835,6 +853,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1794042290,
+        "narHash": "sha256-ziZn2PvCJE5JEEpqTdxXwJpPB+L3YqoCpTAMCzyaP3U=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1796087880,
         "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
@@ -858,11 +892,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796476541,
-        "narHash": "sha256-lXvFhohVFqgEYPPjx+CASLuw/8932O5Dujfb8MHtmL8=",
+        "lastModified": 1796496228,
+        "narHash": "sha256-DwxNw6PrYQcBSojEblJVYR6BeBJGe5AoYkLrw70a4Ss=",
         "owner": "senoshy",
         "repo": "nvim-config",
-        "rev": "f9b1d3869181700426f34fb792c4553fa38c4856",
+        "rev": "a86c3ff1ec975d7c8d6ee955fb8b7678e0019fb8",
         "type": "github"
       },
       "original": {
@@ -959,18 +993,20 @@
     "root": {
       "inputs": {
         "betterfox": "betterfox",
+        "darling-lol": "darling-lol",
         "disko": "disko",
         "entropia": "entropia",
         "flake-parts": "flake-parts_2",
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "nix-gaming": "nix-gaming",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs_3",
         "nvim-config": "nvim-config",
         "obsidian-extensions": "obsidian-extensions",
         "programsdb": "programsdb",
         "qylock": "qylock",
-        "sops-nix": "sops-nix"
+        "sops-nix": "sops-nix",
+        "winxp-cursors": "winxp-cursors"
       }
     },
     "rust-analyzer-src": {
@@ -1073,6 +1109,26 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "winxp-cursors": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1762537562,
+        "narHash": "sha256-C225S1p6fvd09mH7JllwWe9ZmmLQkJNO7P96wPHyKIA=",
+        "owner": "senoshy",
+        "repo": "winxp-cursors",
+        "rev": "55346afe87cb404a817ce9fc24d19df678cd1756",
+        "type": "github"
+      },
+      "original": {
+        "owner": "senoshy",
+        "repo": "winxp-cursors",
         "type": "github"
       }
     },

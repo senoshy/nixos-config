@@ -1,108 +1,30 @@
-_: {
+{
   pkgs,
   lib,
   config,
   ...
 }: let
   cfg = config.browsers.chromium;
+  inherit (config.lib.browsers) homepage defaultSearch searchUrl suggestUrl;
 
-  search = {
-    default = "ddg";
-    engines = [
-      {
-        name = "Nix Packages";
-        shortcut = "np";
-        url = "https://search.nixos.org/packages?type=packages&query={searchTerms}";
-        featured = true;
-      }
-      {
-        name = "Nix Options";
-        shortcut = "no";
-        url = "https://search.nixos.org/options?type=options&query={searchTerms}";
-        featured = false;
-      }
-      {
-        name = "NixOS Wiki";
-        shortcut = "nw";
-        url = "https://wiki.nixos.org/w/index.php?search={searchTerms}";
-        featured = false;
-      }
-      {
-        name = "Google";
-        shortcut = "google";
-        url = "https://www.google.com/search?q={searchTerms}";
-        featured = true;
-      }
-      {
-        name = "Home-manager options";
-        shortcut = "hm";
-        url = "https://home-manager-options.extranix.com/?query={searchTerms}";
-        featured = true;
-      }
-    ];
+  siteSearchSettings =
+    map (e: {
+      inherit (e) name shortcut url featured;
+    })
+    config.lib.browsers.engines;
+
+  managedBookmarks =
+    map (folder: {
+      inherit (folder) name;
+      children = folder.items;
+    })
+    config.lib.browsers.bookmarks;
+
+  sharedUsabilityPolicy = {
+    HomepageIsNewTabPage = false;
+    ShowHomeButton = true;
+    SiteSearchSettings = siteSearchSettings;
   };
-
-  bookmarks = [
-    {
-      name = "Nix";
-      children = [
-        {
-          name = "Homepage";
-          url = "https://nixos.org/";
-        }
-        {
-          name = "Nix Manual";
-          url = "https://nix.dev/manual/nix/2.28/";
-        }
-        {
-          name = "Nix First Steps";
-          url = "https://nix.dev/tutorials/first-steps/";
-        }
-        {
-          name = "Nixpkgs Manual";
-          url = "https://nixos.org/manual/nixpkgs/stable/";
-        }
-        {
-          name = "NixOS Manual";
-          url = "https://nixos.org/manual/nixos/stable/";
-        }
-        {
-          name = "Nixvim Manual";
-          url = "https://nix-community.github.io/nixvim/";
-        }
-      ];
-    }
-    {
-      name = "Dictionary";
-      children = [
-        {
-          name = "english dictionary";
-          url = "https://dictionary.cambridge.org/dictionary/english/";
-        }
-        {
-          name = "dicionário de português";
-          url = "https://www.dicio.com.br/";
-        }
-      ];
-    }
-    {
-      name = "Wiki";
-      children = [
-        {
-          name = "Wikipedia";
-          url = "https://wikipedia.org/";
-        }
-        {
-          name = "Arch Wiki";
-          url = "https://wiki.archlinux.org/";
-        }
-        {
-          name = "Hypr Wiki";
-          url = "https://wiki.hypr.land/";
-        }
-      ];
-    }
-  ];
 in {
   options.browsers.chromium = {
     enable = lib.mkEnableOption "ungoogled-chromium and brave policies";
@@ -112,60 +34,57 @@ in {
     programs.chromium = {
       enable = true;
 
-      homepageLocation = "https://duckduckgo.com";
+      homepageLocation = homepage;
       defaultSearchProviderEnabled = true;
-      defaultSearchProviderSearchURL = "https://duckduckgo.com/?q={searchTerms}";
-      defaultSearchProviderSuggestURL = "https://duckduckgo.com/ac/?q={searchTerms}&type=list";
+      defaultSearchProviderSearchURL = searchUrl;
+      defaultSearchProviderSuggestURL = suggestUrl;
 
-      extraOpts = {
-        BrowserSignin = 0;
-        SyncDisabled = true;
+      extraOpts =
+        sharedUsabilityPolicy
+        // {
+          BrowserSignin = 0;
+          SyncDisabled = true;
 
-        PasswordManagerEnabled = false;
+          PasswordManagerEnabled = false;
 
-        AutofillAddressEnabled = false;
-        AutofillCreditCardEnabled = false;
+          AutofillAddressEnabled = false;
+          AutofillCreditCardEnabled = false;
 
-        TranslateEnabled = false;
+          TranslateEnabled = false;
 
-        MetricsReportingEnabled = false;
+          MetricsReportingEnabled = false;
 
-        SearchSuggestEnabled = false;
+          SearchSuggestEnabled = false;
 
-        DoNotTrackEnabled = true;
+          DoNotTrackEnabled = true;
 
-        BlockThirdPartyCookies = true;
+          BlockThirdPartyCookies = true;
 
-        NetworkPredictionOptions = 2;
+          NetworkPredictionOptions = 2;
 
-        DnsOverHttpsMode = "off";
+          DnsOverHttpsMode = "off";
 
-        DefaultBrowserSettingEnabled = false;
+          DefaultBrowserSettingEnabled = false;
 
-        PromptForDownloadLocation = true;
+          PromptForDownloadLocation = true;
 
-        HomepageIsNewTabPage = false;
-        ShowHomeButton = true;
+          WebRtcIPHandlingPolicy = 2;
 
-        WebRtcIPHandlingPolicy = 2;
+          ChromeVariations = 2;
 
-        ChromeVariations = 2;
+          URLBlocklist = [
+            "platform.twitter.com/*"
+            "platform.instagram.com/*"
+            "embed.reddit.com/*"
+            "www.tiktok.com/embed/*"
+          ];
 
-        URLBlocklist = [
-          "platform.twitter.com/*"
-          "platform.instagram.com/*"
-          "embed.reddit.com/*"
-          "www.tiktok.com/embed/*"
-        ];
-
-        SiteSearchSettings = search.engines;
-
-        ManagedBookmarks = bookmarks;
-      };
+          ManagedBookmarks = managedBookmarks;
+        };
 
       initialPrefs = {
         homepage_is_newtabpage = false;
-        homepage = "https://duckduckgo.com";
+        inherit homepage;
         "browser.show_home_button" = true;
       };
     };
@@ -182,21 +101,20 @@ in {
       TorDisabled = true;
     };
 
-    environment.etc."brave/policies/managed/usability.json".text = builtins.toJSON {
-      DefaultSearchProviderEnabled = true;
-      DefaultSearchProviderName = "DuckDuckGo";
-      DefaultSearchProviderSearchURL = "https://duckduckgo.com/?q={searchTerms}";
-      DefaultSearchProviderSuggestURL = "https://duckduckgo.com/ac/?q={searchTerms}&type=list";
-      DefaultSearchProviderKeyword = "ddg";
+    environment.etc."brave/policies/managed/usability.json".text = builtins.toJSON (
+      sharedUsabilityPolicy
+      // {
+        DefaultSearchProviderEnabled = true;
+        DefaultSearchProviderName = "DuckDuckGo";
+        DefaultSearchProviderSearchURL = searchUrl;
+        DefaultSearchProviderSuggestURL = suggestUrl;
+        DefaultSearchProviderKeyword = defaultSearch;
 
-      SiteSearchSettings = search.engines;
+        ManagedBookmarks = [{toplevel_name = "Bookmarks";}] ++ managedBookmarks;
 
-      ManagedBookmarks = [{toplevel_name = "Bookmarks";}] ++ bookmarks;
-
-      HomepageLocation = "https://duckduckgo.com";
-      HomepageIsNewTabPage = false;
-      ShowHomeButton = true;
-      BookmarkBarEnabled = true;
-    };
+        HomepageLocation = homepage;
+        BookmarkBarEnabled = true;
+      }
+    );
   };
 }

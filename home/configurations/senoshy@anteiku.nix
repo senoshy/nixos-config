@@ -1,4 +1,5 @@
-{self, ...}: {
+{
+  self,
   config,
   pkgs,
   lib,
@@ -17,9 +18,11 @@
   home.entropia.enable = true;
   home.hyprland.enable = true;
   home.kitty.enable = true;
-  home.browsers.enable = true;
+  home.zathura.enable = true;
+  home.browsers.firefox.enable = true;
   home.browsers.chromium.enable = true;
   home.dev.enable = true;
+  home.zed.enable = true;
   home.gpg.enable = true;
   home.roblox.enable = true;
   home.obsidian.enable = true;
@@ -51,12 +54,18 @@
     btop
     duf
     qview
-    zathura
-    kdePackages.kservice
     krita
     element-desktop
     discord
-    spotify
+    (pkgs.symlinkJoin {
+      name = "spotify";
+      paths = [pkgs.spotify];
+      buildInputs = [pkgs.makeWrapper];
+      postBuild = ''
+        wrapProgram $out/bin/spotify \
+          --add-flags "--enable-features=UseOzonePlatform --ozone-platform=wayland --disable-features=WaylandFractionalScaleV1"
+      '';
+    })
     telegram-desktop
     vlc
     yt-dlp
@@ -65,6 +74,7 @@
     bitwarden-desktop
     antigravity-cli
     opencode
+    logisim-evolution
   ];
 
   xdg.desktopEntries."element-desktop" = {
@@ -97,24 +107,6 @@
     categories = ["AudioVideo" "Video" "Network"];
     startupNotify = true;
   };
-
-  home.file."${config.home.homeDirectory}/.config/menus/applications.menu".text = ''
-    <!DOCTYPE Menu PUBLIC "-//freedesktop//DTD Menu 1.0//EN"
-     "http://www.freedesktop.org/standards/menu-spec/menu-1.0.dtd">
-    <Menu>
-      <Name>Applications</Name>
-      <DefaultAppDirs/>
-      <DefaultDirectoryDirs/>
-      <DefaultMergeDirs/>
-      <Include>
-        <All/>
-      </Include>
-    </Menu>
-  '';
-
-  home.activation.kbuildsycoca = lib.mkAfter ''
-    $DRY_RUN_CMD ${pkgs.kdePackages.kservice}/bin/kbuildsycoca6 --noincremental || true
-  '';
 
   programs.ssh = {
     enable = true;

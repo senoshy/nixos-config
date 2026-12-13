@@ -1,4 +1,4 @@
-_: {
+{
   pkgs,
   lib,
   config,
@@ -10,35 +10,70 @@ in {
 
   config = lib.mkIf cfg.enable {
     fonts.packages = with pkgs; [
-      # Used by kitty, entropia-shell, and Firefox monospace/UI
+      geist-font
+      ibm-plex
       nerd-fonts.jetbrains-mono
       nerd-fonts.symbols-only
-      # Used by entropia-shell icons
       material-symbols
-      # Used by GTK / system sans-serif
       inter
-      # Used by Firefox proportional/serif
+      sf-mono-liga-bin
       open-sans
       dejavu_fonts
-      # Fallbacks (general, CJK, emoji)
+      liberation_ttf
+      gyre-fonts
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-color-emoji
     ];
 
-    # Grayscale antialiasing with light hinting looks closer to macOS than
-    # RGB subpixel rendering, which fringes on low-DPI panels.
     fonts.fontconfig = {
       antialias = true;
+      useEmbeddedBitmaps = false;
       hinting = {
         enable = true;
+        autohint = false;
         style = "slight";
       };
       subpixel = {
-        rgba = "none";
-        lcdfilter = "none";
+        rgba = "rgb";
+        lcdfilter = "default";
       };
-      defaultFonts.sansSerif = ["Inter"];
+      defaultFonts = {
+        sansSerif = ["Inter" "Noto Sans"];
+        serif = ["Noto Serif" "DejaVu Serif"];
+        monospace = ["IBM Plex Mono" "DejaVu Sans Mono"];
+        emoji = ["Noto Color Emoji"];
+      };
+      localConf = ''
+        <?xml version="1.0"?>
+        <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+        <fontconfig>
+          <alias>
+            <family>Segoe UI</family>
+            <prefer><family>Inter</family></prefer>
+          </alias>
+          <alias>
+            <family>-apple-system</family>
+            <prefer><family>Inter</family></prefer>
+          </alias>
+          <alias>
+            <family>BlinkMacSystemFont</family>
+            <prefer><family>Inter</family></prefer>
+          </alias>
+          <alias>
+            <family>San Francisco</family>
+            <prefer><family>Inter</family></prefer>
+          </alias>
+          <alias>
+            <family>SF Pro Text</family>
+            <prefer><family>Inter</family></prefer>
+          </alias>
+          <alias>
+            <family>SF Pro Display</family>
+            <prefer><family>Inter</family></prefer>
+          </alias>
+        </fontconfig>
+      '';
     };
   };
 }

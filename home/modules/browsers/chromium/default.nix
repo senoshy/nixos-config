@@ -1,4 +1,4 @@
-_: {
+{
   pkgs,
   lib,
   config,
@@ -18,22 +18,11 @@ in {
       extensions = import ./extensions.nix {inherit browserVersion;};
       dictionaries = with pkgs.hunspellDictsChromium; [en_US];
       commandLineArgs = [
-        "--enable-features=VaapiVideoDecoder,VaapiVideoEncoder"
+        "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder"
         "--ignore-gpu-blocklist"
         "--enable-gpu-rasterization"
         "--enable-zero-copy"
       ];
-    };
-
-    xdg.mimeApps = {
-      enable = lib.mkDefault true;
-      defaultApplications = lib.mkIf (config.home.browsers.defaultBrowser == "chromium") {
-        "text/html" = "chromium-browser.desktop";
-        "x-scheme-handler/http" = "chromium-browser.desktop";
-        "x-scheme-handler/https" = "chromium-browser.desktop";
-        "x-scheme-handler/about" = "chromium-browser.desktop";
-        "x-scheme-handler/unknown" = "chromium-browser.desktop";
-      };
     };
   };
 }

@@ -1,5 +1,5 @@
 _: {
-  senoshy.nixosModules = {
+  flake.nixosModules = {
     nix = ./nix.nix;
     flake = ./flake.nix;
     zsh = ./zsh.nix;
@@ -7,5 +7,6 @@ _: {
     audio = ./audio.nix;
     fonts = ./fonts.nix;
     browsers = ./browsers.nix;
+    desktop = ./desktop.nix;
   };
 }

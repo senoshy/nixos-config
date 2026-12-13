@@ -1,35 +1,31 @@
 {
   inputs,
-  sources,
+  npins,
   ...
-}: final: prev: {
-  aosp-cursors = final.callPackage ../packages/aosp-cursors.nix {};
-  windows-cursors-modern = final.callPackage ../packages/windows-cursors-modern.nix {};
+}: final: prev:
+(import ../packages/local.nix {
+  pkgs = final;
+  inherit npins;
+})
+// {
+  winxp-cursors = inputs.winxp-cursors.packages.${prev.stdenv.hostPlatform.system}.default;
 
   hyprland = inputs.hyprland.packages.${prev.stdenv.hostPlatform.system}.hyprland;
   xdg-desktop-portal-hyprland = inputs.hyprland.packages.${prev.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
 
-  vencord = prev.vencord.overrideAttrs (_: {
-    version = "1.15.16";
-    src = sources.vencord;
-    env = {
-      VENCORD_REMOTE = "Vendicated/Vencord";
-      VENCORD_HASH = "1.15.16";
-    };
-    patches = [];
-    postPatch = "";
-    pnpmDeps = prev.fetchPnpmDeps {
-      pname = "vencord";
-      src = sources.vencord;
-      pnpm = prev.pnpm_11;
-      fetcherVersion = 4;
-      hash = "sha256-HS8uZNepvDefjrsG3buVLFCVv7sHvazcwdpcT3EQ/78=";
-    };
-  });
-
+  # Temporary workaround for NixOS/nixpkgs#587050 until 6199c76f81 hits nixos-unstable
   discord = prev.discord.override {
-    withVencord = true;
-    inherit (final) vencord;
-    commandLineArgs = "--enable-features=AcceleratedVideoEncoder,AcceleratedVideoDecodeLinuxGL,WaylandWindowDecorations --ignore-gpu-blocklist";
+    unwrappedDiscord = prev.discord.unwrappedDiscord.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or []) ++ [final.jq];
+      postInstall =
+        (old.postInstall or "")
+        + ''
+          for app in $out/opt/*/; do
+            jq --arg root "''${app}modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
+              "$app/resources/build_info.json" > build_info.json
+            install -m444 build_info.json "$app/resources/build_info.json"
+          done
+        '';
+    });
   };
 }

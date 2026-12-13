@@ -1,4 +1,5 @@
-{entropia, ...}: {
+{
+  entropia,
   pkgs,
   config,
   lib,
@@ -10,7 +11,6 @@
 in {
   imports = [
     entropia.homeManagerModules.shell
-    entropia.homeManagerModules.vencord
   ];
 
   options.home.entropia = {
@@ -25,7 +25,6 @@ in {
 
   config = lib.mkIf cfg.enable {
     fonts.fontconfig.enable = true;
-    home.packages = [pkgs.ibm-plex];
 
     home.sessionVariables = lib.mkIf (cfg.weatherCity != "") {
       ENTROPIA_WEATHER_CITY = cfg.weatherCity;
@@ -41,7 +40,7 @@ in {
     };
 
     home.activation.restartEntropiaShell = lib.hm.dag.entryAfter ["linkGeneration" "installPackages"] ''
-      if [ -n "''${WAYLAND_DISPLAY:-}" ] && command -v systemctl >/dev/null 2>&1; then
+      if [ -n "''${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && command -v systemctl >/dev/null 2>&1; then
         if systemctl --user is-enabled --quiet entropia-shell.service 2>/dev/null; then
           $DRY_RUN_CMD systemctl --user restart entropia-shell.service >/dev/null 2>&1 || true
         fi

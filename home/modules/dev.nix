@@ -1,4 +1,5 @@
-{nvim-config, ...}: {
+{
+  nvim-config,
   pkgs,
   config,
   lib,
